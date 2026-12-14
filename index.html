@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minodrop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <aside class="side">
+      <section class="panel">
+        <h2>Hold</h2>
+        <canvas id="hold" width="120" height="80" aria-label="Held piece"></canvas>
+      </section>
+      <section class="panel stats" aria-live="polite">
+        <div><span>Mode</span><b id="s-mode">-</b></div>
+        <div><span>Score</span><b id="s-score">0</b></div>
+        <div><span>Lines</span><b id="s-lines">0</b></div>
+        <div><span>Level</span><b id="s-level">1</b></div>
+        <div><span>Time</span><b id="s-time">0:00.00</b></div>
+        <div><span>Best</span><b id="s-best">-</b></div>
+      </section>
+    </aside>
+
+    <div class="well">
+      <canvas id="board" width="300" height="630" aria-label="Playfield"></canvas>
+      <div id="callouts" aria-live="polite"></div>
+
+      <div id="overlay">
+        <div id="screen-menu" class="screen">
+          <h1>MINO<span>DROP</span></h1>
+          <p class="sub">Solo block stacking</p>
+          <div class="modes">
+            <button data-mode="ultra">Ultra <small>2-minute score attack</small><em data-best="ultra"></em></button>
+            <button data-mode="sprint">Sprint <small>Clear 40 lines fast</small><em data-best="sprint"></em></button>
+            <button data-mode="marathon">Marathon <small>Speeds up every 10 lines</small><em data-best="marathon"></em></button>
+            <button data-mode="dig">Dig <small>Survive rising garbage</small><em data-best="dig"></em></button>
+          </div>
+          <button class="ghost" id="open-settings">Settings</button>
+        </div>
+
+        <div id="screen-pause" class="screen">
+          <h2>Paused</h2>
+          <button id="resume">Resume</button>
+          <button class="ghost" id="pause-menu">Quit to menu</button>
+        </div>
+
+        <div id="screen-over" class="screen">
+          <h2 id="over-title">Game over</h2>
+          <p id="over-result"></p>
+          <p id="over-best" class="sub"></p>
+          <button id="again">Play again</button>
+          <button class="ghost" id="over-menu">Menu</button>
+        </div>
+
+        <div id="screen-settings" class="screen">
+          <h2>Settings</h2>
+          <label>DAS <output id="das-out"></output> ms<input type="range" id="das" min="0" max="300" step="1"></label>
+          <label>ARR <output id="arr-out"></output> ms<input type="range" id="arr" min="0" max="100" step="1"></label>
+          <label class="check"><input type="checkbox" id="sound"> Sound effects</label>
+          <h3>Keys <small>click, then press a key</small></h3>
+          <div id="keys"></div>
+          <button class="ghost" id="reset-keys">Reset keys</button>
+          <button id="close-settings">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <section class="panel">
+        <h2>Next</h2>
+        <canvas id="next" width="120" height="360" aria-label="Next pieces"></canvas>
+      </section>
+    </aside>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
